@@ -1,0 +1,568 @@
+// GENERATED from zscript/bm_body.txt by generate_plugin.py (pure ASCII; Chinese text is built with StrFromAsc at load time)
+[IConfig,2022]
+[VarDef,MXT_PAL,""]
+[VarSet,MXT_PAL,"Batch Mirror"]
+[VarDef,MXT_B_VIS,""]
+[VarSet,MXT_B_VIS,"Visible Only"]
+[VarDef,MXT_H_VIS,""]
+[VarSet,MXT_H_VIS,"Off (default): every SubTool of the current Tool, hidden ones included. On: only SubTools whose eye is on and whose folder is shown. Solo does not change the range."]
+[VarDef,MXT_B_RUNX,""]
+[VarSet,MXT_B_RUNX,"Mirror X"]
+[VarDef,MXT_H_RUNX,""]
+[VarSet,MXT_H_RUNX,"Copies the whole Tool, then flips the SubTools of the copy along X (X becomes -X, mirror plane X=0). The original Tool is not changed."]
+[VarDef,MXT_B_RUNY,""]
+[VarSet,MXT_B_RUNY,"Mirror Y"]
+[VarDef,MXT_H_RUNY,""]
+[VarSet,MXT_H_RUNY,"Copies the whole Tool, then flips the SubTools of the copy along Y (Y becomes -Y, mirror plane Y=0). The original Tool is not changed."]
+[VarDef,MXT_B_RUNZ,""]
+[VarSet,MXT_B_RUNZ,"Mirror Z"]
+[VarDef,MXT_H_RUNZ,""]
+[VarSet,MXT_H_RUNZ,"Copies the whole Tool, then flips the SubTools of the copy along Z (Z becomes -Z, mirror plane Z=0). The original Tool is not changed."]
+[VarDef,MXT_B_HELP,""]
+[VarSet,MXT_B_HELP,"How To Use"]
+[VarDef,MXT_H_HELP,""]
+[VarSet,MXT_H_HELP,"Shows the instructions."]
+[VarDef,MXT_HB_VIS,""]
+[VarSet,MXT_HB_VIS,"Batch Mirror Visible Only"]
+[VarDef,MXT_HB_RUNX,""]
+[VarSet,MXT_HB_RUNX,"Batch X"]
+[VarDef,MXT_HB_RUNY,""]
+[VarSet,MXT_HB_RUNY,"Batch Y"]
+[VarDef,MXT_HB_RUNZ,""]
+[VarSet,MXT_HB_RUNZ,"Batch Z"]
+[VarDef,MXT_HB_HELP,""]
+[VarSet,MXT_HB_HELP,"Batch Mirror Help"]
+[VarDef,MXT_S_ALL,""]
+[VarSet,MXT_S_ALL,"all SubTools"]
+[VarDef,MXT_S_VIS,""]
+[VarSet,MXT_S_VIS,"visible SubTools only"]
+[VarDef,MXT_M_DONE1,""]
+[VarSet,MXT_M_DONE1,"Batch mirror done: flipped along "]
+[VarDef,MXT_M_DONE2,""]
+[VarSet,MXT_M_DONE2," (mirror plane "]
+[VarDef,MXT_M_DONE3,""]
+[VarSet,MXT_M_DONE3,"=0), range: "]
+[VarDef,MXT_M_DONE4,""]
+[VarSet,MXT_M_DONE4,"."]
+[VarDef,MXT_M_DONE5,""]
+[VarSet,MXT_M_DONE5,"Mirrored "]
+[VarDef,MXT_M_DONE6,""]
+[VarSet,MXT_M_DONE6," SubTools, skipped "]
+[VarDef,MXT_M_DONE7,""]
+[VarSet,MXT_M_DONE7," (out of range). The result is a new Tool, shown on the canvas; the original Tool is unchanged. Save the result yourself if you want to keep it."]
+[VarDef,MXT_M_FLAG1,""]
+[VarDef,MXT_M_FLAG2,""]
+[VarSet,MXT_M_FLAG2," of them had a mask or hidden polygons: in the copy the mask was cleared and everything shown before mirroring (the original still has them)."]
+[VarDef,MXT_M_REN1,""]
+[VarSet,MXT_M_REN1,"Note: ZBrush renamed SubTool "]
+[VarDef,MXT_M_REN2,""]
+[VarSet,MXT_M_REN2," of the copy to "]
+[VarDef,MXT_M_REN3,""]
+[VarSet,MXT_M_REN3," and ZFileUtils64.dll was not found to rename it back. Please rename it by hand."]
+[VarDef,MXT_M_SOLO,""]
+[VarSet,MXT_M_SOLO,"Solo is on: the range still follows the eyes and folder eyes; Solo is only a temporary view."]
+[VarDef,MXT_M_SD1,""]
+[VarSet,MXT_M_SD1,"Nothing mirrored, nothing changed: "]
+[VarDef,MXT_M_SD2,""]
+[VarSet,MXT_M_SD2," SubTools have several subdivision levels and ZBrush refuses to mirror them. For example SubTool "]
+[VarDef,MXT_M_SD3,""]
+[VarSet,MXT_M_SD3," ("]
+[VarDef,MXT_M_SD4,""]
+[VarSet,MXT_M_SD4,")."]
+[VarDef,MXT_M_SD5,""]
+[VarSet,MXT_M_SD5,"Keep one level on them first (Tool > Geometry > Del Lower or Del Higher), or use Visible Only and turn their eyes off to leave them out."]
+[VarDef,MXT_M_CANCEL,""]
+[VarSet,MXT_M_CANCEL,"Cancelled. Nothing was changed."]
+[VarDef,MXT_M_COPYFAIL,""]
+[VarSet,MXT_M_COPYFAIL,"Copying the whole Tool failed (Copy Tool / Paste Tool gave no complete copy). Nothing was changed."]
+[VarDef,MXT_M_FAIL1,""]
+[VarSet,MXT_M_FAIL1,"Batch mirror stopped at SubTool "]
+[VarDef,MXT_M_FAIL2,""]
+[VarSet,MXT_M_FAIL2," ("]
+[VarDef,MXT_M_FAIL3,""]
+[VarSet,MXT_M_FAIL3,")."]
+[VarDef,MXT_M_R4,""]
+[VarSet,MXT_M_R4,"Its name is not the one recorded at the start (the order changed). Stopped."]
+[VarDef,MXT_M_R5,""]
+[VarSet,MXT_M_R5,"It has several subdivision levels. Stopped."]
+[VarDef,MXT_M_R6,""]
+[VarSet,MXT_M_R6,"Deformation > Mirror is not available for it. Stopped."]
+[VarDef,MXT_M_R8,""]
+[VarSet,MXT_M_R8,"After mirroring it is not where it should be (its bounding box was not flipped across the origin plane). Stopped."]
+[VarDef,MXT_M_FAIL4,""]
+[VarSet,MXT_M_FAIL4,"In the copy "]
+[VarDef,MXT_M_FAIL5,""]
+[VarSet,MXT_M_FAIL5," SubTools were flipped, the rest is untouched."]
+[VarDef,MXT_M_FAIL6,""]
+[VarSet,MXT_M_FAIL6,"The original Tool is unchanged and active again. The unfinished copy is still in the Tool list; you can delete it."]
+[VarDef,MXT_M_SCAN1,""]
+[VarSet,MXT_M_SCAN1,"Checking SubTool "]
+[VarDef,MXT_M_SCAN2,""]
+[VarSet,MXT_M_SCAN2," ("]
+[VarDef,MXT_M_SCAN3,""]
+[VarSet,MXT_M_SCAN3,") for a mask or hidden polygons could not be undone (ZBrush may have dropped undo history to save memory). Stopped, nothing mirrored."]
+[VarDef,MXT_M_SCAN4,""]
+[VarSet,MXT_M_SCAN4,"Please check its mask and hidden polygons and use Ctrl+Z if needed."]
+[VarDef,MXT_M_NOMESH,""]
+[VarSet,MXT_M_NOMESH,"The current Tool is not an editable PolyMesh. Draw the Tool on the canvas and enter Edit mode (T) first."]
+[VarDef,MXT_M_MANY,""]
+[VarSet,MXT_M_MANY,"More than 1000 SubTools are not supported. Nothing was changed."]
+[VarDef,MXT_M_NONE,""]
+[VarSet,MXT_M_NONE,"No SubTool is in the chosen range (all hidden?). Nothing was changed."]
+[VarDef,MXT_M_US1,""]
+[VarSet,MXT_M_US1,"Nothing mirrored, nothing changed: "]
+[VarDef,MXT_M_US2,""]
+[VarSet,MXT_M_US2," SubTools cannot use Deformation > Mirror (not a PolyMesh?). For example SubTool "]
+[VarDef,MXT_M_US3,""]
+[VarSet,MXT_M_US3," ("]
+[VarDef,MXT_M_US4,""]
+[VarSet,MXT_M_US4,")."]
+[VarDef,MXT_M_ASK1,""]
+[VarDef,MXT_M_ASK2,""]
+[VarSet,MXT_M_ASK2," SubTools have a mask or hidden polygons, and ZBrush mirrors only their unmasked, visible part. OK: clear the mask and show all in the copy, then mirror them whole (the original stays as it is). Cancel: change nothing."]
+[VarDef,MXT_M_HELP1,""]
+[VarSet,MXT_M_HELP1,"1. By default every SubTool is mirrored, hidden ones included; turn on the Visible Only switch for shown SubTools only. Then click the X, Y or Z button."]
+[VarDef,MXT_M_HELP2,""]
+[VarSet,MXT_M_HELP2,"2. The whole Tool is copied first and only the copy is changed. All SubTools flip across the same origin plane, so they still fit together; names, folders, visibility, polygroups, UV, textures and vertex colors are kept."]
+[VarDef,MXT_M_HELP3,""]
+[VarSet,MXT_M_HELP3,"3. SubTools with several subdivision levels cannot be mirrored by ZBrush: the whole batch stops. For masks or hidden polygons you are asked first."]
+[VarDef,MXP_PAL,""]
+[VarSet,MXP_PAL,[StrMerge,"ZPlugin:",#MXT_PAL]]
+[VarDef,MXP_B_HELP,""]
+[VarSet,MXP_B_HELP,[StrMerge,"ZPlugin:",#MXT_PAL,":",#MXT_B_HELP]]
+[VarDef,MXP_B_RUNX,""]
+[VarSet,MXP_B_RUNX,[StrMerge,"ZPlugin:",#MXT_PAL,":",#MXT_B_RUNX]]
+[VarDef,MXP_B_RUNY,""]
+[VarSet,MXP_B_RUNY,[StrMerge,"ZPlugin:",#MXT_PAL,":",#MXT_B_RUNY]]
+[VarDef,MXP_B_RUNZ,""]
+[VarSet,MXP_B_RUNZ,[StrMerge,"ZPlugin:",#MXT_PAL,":",#MXT_B_RUNZ]]
+[VarDef,MXP_B_VIS,""]
+[VarSet,MXP_B_VIS,[StrMerge,"ZPlugin:",#MXT_PAL,":",#MXT_B_VIS]]
+[VarDef,MXHOST,0]
+[If,[IExists,"ZPlugin:SubTool Master"],[VarSet,MXHOST,1]]
+[If,MXHOST,
+  [VarSet,MXP_PAL,"ZPlugin:SubTool Master"]
+  [VarSet,MXP_B_HELP,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_HELP]]
+  [VarSet,MXP_B_RUNX,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_RUNX]]
+  [VarSet,MXP_B_RUNY,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_RUNY]]
+  [VarSet,MXP_B_RUNZ,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_RUNZ]]
+  [VarSet,MXP_B_VIS,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_VIS]]
+]
+// BatchMirror 1.0.0 (en) - mirror the SubTools of a full copy of the current Tool
+// across the shared origin plane (X=0, Y=0 or Z=0). The original Tool is never modified.
+// Plugin source is zscript/bm_body.txt; generate_plugin.py builds BatchMirror.txt from it. Edit the source.
+//
+// Facts this relies on (tested on ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1):
+//  - Tool:Deformation:Mirror flips about the world origin plane, keeps point order, reverses the
+//    face winding (normals stay outside), keeps UV, polypaint and polygroups.
+//  - It refuses SubTools with more than one subdivision level (modal note, nothing changes).
+//  - It moves only visible polygons and leaves fully masked points where they are.
+//  - Copy Tool + Paste Tool makes a complete copy; the SubTool selected at that moment is renamed
+//    "<name>_1" in the copy (put back here with ZFileUtils RenameSetNext).
+//  - Every plugin button press re-runs this whole script: settings are read from the switches.
+//  - Undo Counter is per SubTool and reliable in the original Tool: ShowPt adds a step only when
+//    something was hidden; HidePt adds no step only when everything is masked.
+[VarDef,BMN,0]
+[VarDef,BMI,0]
+[VarDef,BMJ,0]
+[VarDef,BMK,0]
+[VarDef,BMT,0]
+[VarDef,BMST(1000),0]
+[VarDef,BMFI(1000),0]
+[VarDef,BMTG(1000),0]
+[VarDef,BMFL(1000),0]
+[VarDef,BMNM(1000),""]
+[VarDef,BMNAME,""]
+[VarDef,BMNL,0]
+[VarDef,BMSCOPE,0]
+[VarDef,BMAXIS,1]
+[VarDef,BMOLDMOD,1]
+[VarDef,BMACT,0]
+[VarDef,BMTOOL0,0]
+[VarDef,BMTOOL1,0]
+[VarDef,BMTC0,0]
+[VarDef,BMNT,0]
+[VarDef,BMNSKIP,0]
+[VarDef,BMNDONE,0]
+[VarDef,BMNSD,0]
+[VarDef,BMISD,-1]
+[VarDef,BMNUS,0]
+[VarDef,BMIUS,-1]
+[VarDef,BMNFLAG,0]
+[VarDef,BMIFLAG,-1]
+[VarDef,BMIFAIL,-1]
+[VarDef,BMERR,0]
+[VarDef,BMU0,0]
+[VarDef,BMU1,0]
+[VarDef,BMA0,0]
+[VarDef,BMA1,0]
+[VarDef,BMRET,0]
+[VarDef,BMX1,0]
+[VarDef,BMY1,0]
+[VarDef,BMZ1,0]
+[VarDef,BMX2,0]
+[VarDef,BMY2,0]
+[VarDef,BMZ2,0]
+[VarDef,BMP1,0]
+[VarDef,BMP2,0]
+[VarDef,BMP3,0]
+[VarDef,BMQ1,0]
+[VarDef,BMQ2,0]
+[VarDef,BMQ3,0]
+[VarDef,BMD1,0]
+[VarDef,BMD2,0]
+[VarDef,BMTOL,0]
+[VarDef,BMQUIET,0]
+[VarDef,BMAUTO,0]
+[VarDef,BMFU,""]
+[VarDef,BMRES,0]
+[VarDef,BMMSG,""]
+[VarDef,BMMSG2,""]
+[VarDef,BMMSG3,""]
+[VarDef,BMMSG4,""]
+[VarDef,BMSOLO,0]
+[VarDef,BMRNI,-1]
+[VarDef,BMRNOK,1]
+[VarDef,BMAXN,""]
+[VarDef,BMSCN,""]
+[VarDef,BMNUM,0]
+[VarDef,BMSHOWN,""]
+
+// ---- name of the selected SubTool (ItemInfo may add a dot at the end) -------
+[RoutineDef,BMGetName,
+  [VarSet,BMNAME,[IGetTitle,"Tool:ItemInfo"]]
+  [VarSet,BMNL,[StrLength,#BMNAME]]
+  [If,(BMNL>1),
+    [If,([StrToAsc,#BMNAME,(BMNL-1)]=46),[VarSet,BMNAME,[StrExtract,#BMNAME,0,(BMNL-2)]]]
+  ]
+]
+// BMT = 1 when BMNAME equals the name recorded for SubTool BMI (strings cannot be compared with =)
+[RoutineDef,BMSameName,
+  [VarSet,BMT,0]
+  [VarSet,BMMSG4,#BMNM(BMI)]
+  [If,([StrLength,#BMNAME]=[StrLength,#BMMSG4]),
+    [If,([StrLength,#BMNAME]=0),
+      [VarSet,BMT,1]
+    ,
+      [If,([StrFind,#BMMSG4,#BMNAME]=0),[VarSet,BMT,1]]
+    ]
+  ]
+]
+// BMSHOWN = BMNAME cut to 60 bytes for messages (a message may hold 255 bytes)
+[RoutineDef,BMShort,
+  [VarSet,BMSHOWN,#BMNAME]
+  [If,([StrLength,#BMSHOWN]>60),[VarSet,BMSHOWN,[StrMerge,[StrExtract,#BMSHOWN,0,56],"..."]]]
+]
+
+// ---- ZFileUtils64.dll for RenameSetNext ---------------------------------------
+// own copy next to the plugin, then the one ZBrush ships in ZPlugs64/MacroData; on 2026.1 the
+// ZSTARTUP_ZPLUGS64 alias still says ZStartup\ZPlugs64 while the files are in ZData\ZPlugs64
+[RoutineDef,BMFindDll,
+  [VarSet,BMFU,"BatchMirrorData/ZFileUtils64.dll"]
+  [If,([FileExists,#BMFU]=0),[VarSet,BMFU,[FileNameResolvePath,"ZSTARTUP_ZPLUGS64/MacroData/ZFileUtils64.dll"]]]
+  [If,([FileExists,#BMFU]=0),
+    [VarSet,BMK,[StrFind,"ZStartup",#BMFU]]
+    [If,(BMK>0),[VarSet,BMFU,[StrMerge,[StrExtract,#BMFU,0,(BMK-1)],"ZData/ZPlugs64/MacroData/ZFileUtils64.dll"]]]
+  ]
+]
+
+// ---- shown = own eye on, and the eye of its folder on (folder head: bit 2) ----------------
+[RoutineDef,BMVis,
+  [VarSet,BMT,0]
+  [VarSet,BMK,BMST(BMI)]
+  [If,((BMK&1)=1),
+    [VarSet,BMJ,BMFI(BMI)]
+    [If,(BMJ<0),
+      [VarSet,BMT,1]
+    ,
+      [VarSet,BMK,BMST(BMJ)]
+      [If,((BMK&2)=2),[VarSet,BMT,1]]
+    ]
+  ]
+]
+
+// ---- bounding boxes before / after and the check -----------------------------
+[RoutineDef,BMBox0,[VarSet,BMRET,[Mesh3DGet,2,,,BMX1,BMY1,BMZ1,BMX2,BMY2,BMZ2]]]
+[RoutineDef,BMBox1,[VarSet,BMRET,[Mesh3DGet,2,,,BMP1,BMP2,BMP3,BMQ1,BMQ2,BMQ3]]]
+[RoutineDef,BMTolChk,
+  [If,((BMD1>BMTOL)||(BMD1<(0-BMTOL))||(BMD2>BMTOL)||(BMD2<(0-BMTOL))),[VarSet,BMT,0]]
+]
+// BMT = 1 when the box after is the box before flipped across the origin plane of BMAXIS
+[RoutineDef,BMBoxOK,
+  [VarSet,BMTOL,((BMX2-BMX1)+(BMY2-BMY1)+(BMZ2-BMZ1))]
+  [VarSet,BMTOL,((BMTOL*0.0001)+0.00001)]
+  [VarSet,BMT,1]
+  [If,(BMAXIS=1),[VarSet,BMD1,(BMP1+BMX2)][VarSet,BMD2,(BMQ1+BMX1)],[VarSet,BMD1,(BMP1-BMX1)][VarSet,BMD2,(BMQ1-BMX2)]]
+  [RoutineCall,BMTolChk]
+  [If,(BMAXIS=2),[VarSet,BMD1,(BMP2+BMY2)][VarSet,BMD2,(BMQ2+BMY1)],[VarSet,BMD1,(BMP2-BMY1)][VarSet,BMD2,(BMQ2-BMY2)]]
+  [RoutineCall,BMTolChk]
+  [If,(BMAXIS=4),[VarSet,BMD1,(BMP3+BMZ2)][VarSet,BMD2,(BMQ3+BMZ1)],[VarSet,BMD1,(BMP3-BMZ1)][VarSet,BMD2,(BMQ3-BMZ2)]]
+  [RoutineCall,BMTolChk]
+]
+
+// ---- back to undo step BMU0 when exactly one step was added on top; else BMERR 7 ----
+[RoutineDef,BMRollback,
+  [If,((BMU1=(BMU0+1))*([IGetMax,"Edit:Tool:Undo Counter"]=BMU1)),
+    [ISet,"Edit:Tool:Undo Counter",BMU0]
+    [If,([IGet,"Edit:Tool:Undo Counter"]<>BMU0),[VarSet,BMERR,7]]
+    [VarSet,BMA1,[GetPolyMesh3DArea]]
+    [If,((BMA1>((BMA0*1.000001)+0.000001))||(BMA1<((BMA0*0.999999)-0.000001))),[VarSet,BMERR,7]]
+  ,
+    [VarSet,BMERR,7]
+  ]
+]
+// selected SubTool BMI in the ORIGINAL Tool: BMFL(BMI) = 1 hidden polygons, 2 masked.
+// Nothing stays changed: each probe step is taken back with the undo counter.
+[RoutineDef,BMScanPart,
+  [VarSet,BMFL(BMI),0]
+  [VarSet,BMU0,[IGet,"Edit:Tool:Undo Counter"]]
+  [VarSet,BMA0,[GetPolyMesh3DArea]]
+  [IPress,"Tool:Visibility:ShowPt"]
+  [VarSet,BMU1,[IGet,"Edit:Tool:Undo Counter"]]
+  [If,(BMU1>BMU0),
+    [VarSet,BMFL(BMI),1]
+    [RoutineCall,BMRollback]
+  ,
+    [VarSet,BMA0,[GetPolyMesh3DArea]]
+    [IPress,"Tool:Visibility:HidePt"]
+    [VarSet,BMU1,[IGet,"Edit:Tool:Undo Counter"]]
+    [VarSet,BMA1,[GetPolyMesh3DArea]]
+    [If,(BMU1=BMU0),
+      [VarSet,BMFL(BMI),2]
+    ,
+      [If,(BMA1<(BMA0*0.99999)),[VarSet,BMFL(BMI),2]]
+      [RoutineCall,BMRollback]
+    ]
+  ]
+]
+
+// ---- status, folder, name and target flag of every SubTool --------------------
+[RoutineDef,BMPlan,
+  [VarSet,BMI,0]
+  [Loop,BMN,
+    [VarSet,BMST(BMI),[SubToolGetStatus,BMI]]
+    [VarSet,BMFI(BMI),[SubToolGetFolderIndex,BMI]]
+    [VarInc,BMI]
+  ]
+  [VarSet,BMI,0]
+  [Loop,BMN,
+    [SubToolSelect,BMI]
+    [RoutineCall,BMGetName]
+    [VarSet,BMNM(BMI),#BMNAME]
+    [VarSet,BMFL(BMI),0]
+    [RoutineCall,BMVis]
+    [If,((BMSCOPE=0)||(BMT=1)),
+      [VarSet,BMTG(BMI),1][VarInc,BMNT]
+    ,
+      [VarSet,BMTG(BMI),0][VarInc,BMNSKIP]
+    ]
+    [VarInc,BMI]
+  ]
+]
+// ---- checks on the original before anything is copied ---------------------------
+[RoutineDef,BMScan,
+  [VarSet,BMI,0]
+  [Loop,BMN,
+    [If,(BMTG(BMI)=1),
+      [SubToolSelect,BMI]
+      [VarSet,BMK,0]
+      [If,[IExists,"Tool:Deformation:Mirror"],[If,[IsEnabled,"Tool:Deformation:Mirror"],[VarSet,BMK,1]]]
+      [If,(BMK=0),
+        [VarInc,BMNUS][If,(BMIUS<0),[VarSet,BMIUS,BMI]]
+      ,
+        [If,([IGetMax,"Tool:Geometry:SDiv"]>1),
+          [VarInc,BMNSD][If,(BMISD<0),[VarSet,BMISD,BMI]]
+        ,
+          [RoutineCall,BMScanPart]
+          [If,(BMFL(BMI)>0),[VarInc,BMNFLAG][If,(BMIFLAG<0),[VarSet,BMIFLAG,BMI]]]
+        ]
+      ]
+      [If,(BMERR>0),[VarSet,BMIFAIL,BMI][LoopExit]]
+    ]
+    [VarInc,BMI]
+  ]
+]
+// ---- ask before clearing masks / showing hidden polygons in the copy -------------
+[RoutineDef,BMAsk,
+  [VarSet,BMMSG,[StrMerge,#MXT_M_ASK1,BMNFLAG,#MXT_M_ASK2]]
+  [If,(BMAUTO>0),
+    [VarSet,BMRES,0][If,(BMAUTO=1),[VarSet,BMRES,1]]
+  ,
+    [VarSet,BMRES,[MessageOKCancel,#BMMSG]]
+  ]
+  [If,(BMRES<>1),[VarSet,BMERR,2]]
+]
+// ---- full copy of the Tool; put back the name ZBrush changes in the copy ---------
+[RoutineDef,BMCopy,
+  [SubToolSelect,BMACT]
+  [VarSet,BMTC0,[ToolGetCount]]
+  [VarSet,BMTOOL0,[ToolGetActiveIndex]]
+  [IPress,"Tool:Copy Tool"]
+  [IPress,"Tool:Paste Tool"]
+  [VarSet,BMTOOL1,[ToolGetActiveIndex]]
+  [If,(([ToolGetCount]<>(BMTC0+1))||(BMTOOL1=BMTOOL0)),
+    [VarSet,BMERR,3]
+  ,
+    [If,([SubToolGetCount]<>BMN),[VarSet,BMERR,3]]
+  ]
+  [If,((BMERR=3)*(BMTOOL1<>BMTOOL0)),[ToolSelect,BMTOOL0][VarSet,BMTOOL1,BMTOOL0]]
+  [If,(BMERR=0),
+    [SubToolSelect,BMACT]
+    [RoutineCall,BMGetName]
+    [VarSet,BMI,BMACT]
+    [RoutineCall,BMSameName]
+    [If,(BMT=0),
+      [VarSet,BMRNI,BMACT]
+      [RoutineCall,BMFindDll]
+      [If,[FileExists,#BMFU],
+        [VarSet,BMNAME,#BMNM(BMACT)]
+        [FileExecute,[Var,BMFU],RenameSetNext,BMNAME]
+        [IPress,"Tool:SubTool:Rename"]
+      ]
+      [RoutineCall,BMGetName]
+      [RoutineCall,BMSameName]
+      [VarSet,BMRNOK,BMT]
+      [If,BMRNOK,[VarSet,BMRNI,-1]]
+    ]
+  ]
+]
+// ---- mirror every target of the copy, in the frozen index order --------------------
+[RoutineDef,BMMirrorAll,
+  [VarSet,BMI,0]
+  [Loop,BMN,
+    [If,(BMTG(BMI)=1),
+      [SubToolSelect,BMI]
+      [RoutineCall,BMGetName]
+      [RoutineCall,BMSameName]
+      [If,((BMT=0)*(BMI<>BMRNI)),[VarSet,BMERR,4]]
+      [If,(BMERR=0),
+        [If,(BMFL(BMI)>0),[IPress,"Tool:Visibility:ShowPt"][IPress,"Tool:Masking:Clear"]]
+        [If,([IGetMax,"Tool:Geometry:SDiv"]>1),[VarSet,BMERR,5]]
+      ]
+      [If,(BMERR=0),
+        [VarSet,BMK,0]
+        [If,[IExists,"Tool:Deformation:Mirror"],[If,[IsEnabled,"Tool:Deformation:Mirror"],[VarSet,BMK,1]]]
+        [If,(BMK=0),[VarSet,BMERR,6]]
+      ]
+      [If,(BMERR=0),
+        [RoutineCall,BMBox0]
+        [IModSet,"Tool:Deformation:Mirror",BMAXIS]
+        [IPress,"Tool:Deformation:Mirror"]
+        [RoutineCall,BMBox1]
+        [RoutineCall,BMBoxOK]
+        [If,(BMT=0),[VarSet,BMERR,8],[VarInc,BMNDONE]]
+      ]
+      [If,(BMERR>0),[VarSet,BMIFAIL,BMI][LoopExit]]
+    ]
+    [VarInc,BMI]
+  ]
+]
+
+// ---- messages ---------------------------------------------------------------
+[RoutineDef,BMReport,
+  [VarSet,BMMSG,""][VarSet,BMMSG2,""][VarSet,BMMSG3,""][VarSet,BMMSG4,""]
+  [VarSet,BMAXN,"X"][If,(BMAXIS=2),[VarSet,BMAXN,"Y"]][If,(BMAXIS=4),[VarSet,BMAXN,"Z"]]
+  [If,BMSCOPE,[VarSet,BMSCN,#MXT_S_VIS],[VarSet,BMSCN,#MXT_S_ALL]]
+  [VarSet,BMK,-1]
+  [If,(BMERR=1),[VarSet,BMK,BMISD]]
+  [If,(BMERR=12),[VarSet,BMK,BMIUS]]
+  [If,(BMIFAIL>=0),[VarSet,BMK,BMIFAIL]]
+  [If,(BMK>=0),[VarSet,BMNAME,#BMNM(BMK)][RoutineCall,BMShort][VarSet,BMNUM,(BMK+1)]]
+  [If,(BMERR=0),
+    [VarSet,BMMSG,[StrMerge,#MXT_M_DONE1,#BMAXN,#MXT_M_DONE2,#BMAXN,#MXT_M_DONE3,#BMSCN,#MXT_M_DONE4]]
+    [VarSet,BMMSG2,[StrMerge,#MXT_M_DONE5,BMNDONE,#MXT_M_DONE6,BMNSKIP,#MXT_M_DONE7]]
+    [If,(BMNFLAG>0),[VarSet,BMMSG3,[StrMerge,#MXT_M_FLAG1,BMNFLAG,#MXT_M_FLAG2]]]
+    [If,((BMRNOK=0)*(BMRNI>=0)),
+      [SubToolSelect,BMRNI][RoutineCall,BMGetName][RoutineCall,BMShort][SubToolSelect,BMACT]
+      [VarSet,BMNUM,(BMRNI+1)]
+      [VarSet,BMMSG4,[StrMerge,#MXT_M_REN1,BMNUM,#MXT_M_REN2,#BMSHOWN,#MXT_M_REN3]]
+    ]
+    [If,((BMSOLO=1)*(BMSCOPE=1)*(BMRNOK=1)),[VarSet,BMMSG4,#MXT_M_SOLO]]
+  ]
+  [If,(BMERR=1),
+    [VarSet,BMMSG,[StrMerge,#MXT_M_SD1,BMNSD,#MXT_M_SD2,BMNUM,#MXT_M_SD3,#BMSHOWN,#MXT_M_SD4]]
+    [VarSet,BMMSG2,#MXT_M_SD5]
+  ]
+  [If,(BMERR=2),[VarSet,BMMSG,#MXT_M_CANCEL]]
+  [If,(BMERR=3),[VarSet,BMMSG,#MXT_M_COPYFAIL]]
+  [If,((BMERR=4)||(BMERR=5)||(BMERR=6)||(BMERR=8)),
+    [VarSet,BMMSG,[StrMerge,#MXT_M_FAIL1,BMNUM,#MXT_M_FAIL2,#BMSHOWN,#MXT_M_FAIL3]]
+    [If,(BMERR=4),[VarSet,BMMSG2,#MXT_M_R4]]
+    [If,(BMERR=5),[VarSet,BMMSG2,#MXT_M_R5]]
+    [If,(BMERR=6),[VarSet,BMMSG2,#MXT_M_R6]]
+    [If,(BMERR=8),[VarSet,BMMSG2,#MXT_M_R8]]
+    [VarSet,BMMSG3,[StrMerge,#MXT_M_FAIL4,BMNDONE,#MXT_M_FAIL5]]
+    [VarSet,BMMSG4,#MXT_M_FAIL6]
+  ]
+  [If,(BMERR=7),[VarSet,BMMSG,[StrMerge,#MXT_M_SCAN1,BMNUM,#MXT_M_SCAN2,#BMSHOWN,#MXT_M_SCAN3]][VarSet,BMMSG2,#MXT_M_SCAN4]]
+  [If,(BMERR=9),[VarSet,BMMSG,#MXT_M_NOMESH]]
+  [If,(BMERR=10),[VarSet,BMMSG,#MXT_M_MANY]]
+  [If,(BMERR=11),[VarSet,BMMSG,#MXT_M_NONE]]
+  [If,(BMERR=12),[VarSet,BMMSG,[StrMerge,#MXT_M_US1,BMNUS,#MXT_M_US2,BMNUM,#MXT_M_US3,#BMSHOWN,#MXT_M_US4]]]
+  [If,(BMQUIET=0),
+    [If,([StrLength,#BMMSG2]>0),[Note,#BMMSG,,-1],[Note,#BMMSG]]
+    [If,([StrLength,#BMMSG2]>0),
+      [If,(([StrLength,#BMMSG3]+[StrLength,#BMMSG4])>0),[Note,#BMMSG2,,-1],[Note,#BMMSG2]]
+    ]
+    [If,([StrLength,#BMMSG3]>0),[If,([StrLength,#BMMSG4]>0),[Note,#BMMSG3,,-1],[Note,#BMMSG3]]]
+    [If,([StrLength,#BMMSG4]>0),[Note,#BMMSG4]]
+  ]
+]
+
+// ---- the button ---------------------------------------------------------------
+[RoutineDef,BMRun,
+  [VarSet,BMERR,0][VarSet,BMNDONE,0][VarSet,BMNSKIP,0][VarSet,BMNT,0][VarSet,BMNSD,0][VarSet,BMISD,-1]
+  [VarSet,BMNUS,0][VarSet,BMIUS,-1][VarSet,BMNFLAG,0][VarSet,BMIFLAG,-1][VarSet,BMIFAIL,-1]
+  [VarSet,BMRNI,-1][VarSet,BMRNOK,1][VarSet,BMTOOL0,-1][VarSet,BMTOOL1,-1]
+  // settings: the axis comes from the button that was pressed (BMAXIS set just before this call),
+  // the range from the switch, read now (variables are reset each time a button is pressed)
+  [If,((BMAXIS<>2)*(BMAXIS<>4)),[VarSet,BMAXIS,1]]
+  [VarSet,BMSCOPE,0]
+  [If,[IGet,#MXP_B_VIS],[VarSet,BMSCOPE,1]]
+  [VarSet,BMSOLO,0]
+  [If,[IExists,"Transform:Solo"],[VarSet,BMSOLO,[IGet,"Transform:Solo"]]]
+  [If,([IExists,"Tool:Deformation:Mirror"]=0),[VarSet,BMERR,9]]
+  [If,(BMERR=0),[If,([IGet,"Transform:Edit"]=0),[VarSet,BMERR,9]]]
+  [If,(BMERR=0),
+    [VarSet,BMN,[SubToolGetCount]]
+    [If,(BMN<1),[VarSet,BMERR,9]]
+    [If,(BMN>1000),[VarSet,BMERR,10]]
+  ]
+  [If,(BMERR=0),
+    [IShowActions,0]
+    [VarSet,BMACT,[SubToolGetActiveIndex]]
+    [VarSet,BMOLDMOD,[IModGet,"Tool:Deformation:Mirror"]]
+    [RoutineCall,BMPlan]
+    [If,(BMNT=0),[VarSet,BMERR,11]]
+    [If,(BMERR=0),[RoutineCall,BMScan]]
+    [If,((BMERR=0)*(BMNUS>0)),[VarSet,BMERR,12]]
+    [If,((BMERR=0)*(BMNSD>0)),[VarSet,BMERR,1]]
+    [If,((BMERR=0)*(BMNFLAG>0)),[RoutineCall,BMAsk]]
+    [If,(BMERR=0),[RoutineCall,BMCopy]]
+    [If,(BMERR=0),[RoutineCall,BMMirrorAll]]
+    [IModSet,"Tool:Deformation:Mirror",BMOLDMOD]
+    [If,((BMERR>=4)*(BMTOOL0>=0)*(BMTOOL1<>BMTOOL0)),[ToolSelect,BMTOOL0]]
+    [If,(BMACT<[SubToolGetCount]),[SubToolSelect,BMACT]]
+    [IShowActions,-1]
+  ]
+  [RoutineCall,BMReport]
+]
+[RoutineDef,BMHelp,
+  [Note,#MXT_M_HELP1,,-1]
+  [Note,#MXT_M_HELP2,,-1]
+  [Note,#MXT_M_HELP3]
+]
+
+// Panel: one plain switch for the range (no commands: radio switches built with IUnPress in the
+// switch commands did not hold a mouse click in the VM test) and one button per axis, like
+// LocalQuadRetopo's mode buttons. The button sets the axis, then runs.
+// With SubTool Master installed (MXHOST, set in the generated header) the controls go into its
+// panel under names that say "Batch Mirror"; otherwise into our own palette.
+[If,(MXHOST=0),[ISubPalette,#MXP_PAL]]
+[ISwitch,#MXP_B_VIS,0,#MXT_H_VIS,,,0,1]
+[IButton,#MXP_B_RUNX,#MXT_H_RUNX,[VarSet,BMAXIS,1][RoutineCall,BMRun],0,0.333]
+[IButton,#MXP_B_RUNY,#MXT_H_RUNY,[VarSet,BMAXIS,2][RoutineCall,BMRun],0,0.333]
+[IButton,#MXP_B_RUNZ,#MXT_H_RUNZ,[VarSet,BMAXIS,4][RoutineCall,BMRun],0,0.334]
+[IButton,#MXP_B_HELP,#MXT_H_HELP,[RoutineCall,BMHelp],0,1]
+[IEnable,#MXP_B_VIS]
+

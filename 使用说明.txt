@@ -1,0 +1,60 @@
+ZBrush 批量镜像（Batch Mirror）v1.0.0 使用说明
+
+适用：Windows 版 ZBrush 2022 / 2024 / 2025 / 2026（已实测 2022.0.5、2024.0.4、2025.0.1、2026.1）。
+作用：把当前 Tool 的一整套分件，沿同一个原点平面翻到另一侧，得到一个可以单独保存的镜像 Tool，分件之间的装配关系不变。
+
+一、安装
+
+第 1 步 关闭 ZBrush。
+
+第 2 步 双击「install.bat」，按 1 选中文、按 2 选 English。
+2.1 脚本会自动找各个盘根目录和 Program Files 下两层以内的 ZBrush；找不到时，把 ZBrush 的安装文件夹拖到「install.bat」上。
+2.2 2022 / 2024 / 2025 装到安装目录的 ZStartup\ZPlugs64。
+2.3 2026.1 装到用户插件目录 %APPDATA%\Maxon\<安装文件夹名>_<编号>\ZStartup\ZPlugs64；这个目录要在该版本启动过一次后才有，没有时装到安装目录的 ZData\ZPlugs64，同样能用。
+2.4 提示“写不进去”时，右键「install.bat」选“以管理员身份运行”。
+
+第 3 步 打开 ZBrush。第一次启动时 ZBrush 会自动编译插件。按钮放在「Z插件 → 子工具大师」面板的最下面；电脑上没有子工具大师时，会单独出现「Z插件 → 批量镜像」一栏。
+
+二、使用
+
+第 1 步 把要镜像的 Tool 画到画布上，并进入编辑模式（T）。
+
+第 2 步 打开「Z插件 → 子工具大师」，在面板最下面决定范围。
+2.1 「批量镜像只处理可见」关着（默认）：处理当前 Tool 的全部子工具，包括隐藏的分件。
+2.2 打开它：只处理自己的眼睛开着、所在文件夹也显示的分件。Solo 只是临时显示，不影响范围。
+2.3 没有子工具大师时，这几个按钮在单独的「批量镜像」栏里，名字分别是「只处理可见子工具」「沿 X 镜像」「沿 Y 镜像」「沿 Z 镜像」「说明」。
+
+第 3 步 点「批量镜像X」「批量镜像Y」或「批量镜像Z」（最常用的是 X）。和子工具大师自带的「镜像」不是一回事：那个只翻当前一件，这里是整套一起翻到副本里。
+3.1 按世界原点的 X=0 / Y=0 / Z=0 平面翻转，所有分件共用这一个平面，彼此的装配位置不变。
+3.2 插件先完整复制当前 Tool（复制工具 + 粘贴工具），只改副本，原 Tool 不变。
+3.3 完成后画布上显示的是新的 Tool（副本），需要保留请自己另存。
+3.4 结束时弹出结果：沿哪个轴、什么范围、镜像了几件、跳过几件，以及需要注意的分件。点一下提示即可关闭。
+
+三、会停下来或先问你的情况
+
+第 1 步 有分件带多个细分级别：ZBrush 自带的镜像对这种分件会拒绝执行，所以插件整批停止、什么都不改，并告诉你是第几件。
+1.1 可以先在这些分件上用 Tool → Geometry 的 Del Lower 或 Del Higher 只留一级再运行。
+1.2 或者打开「批量镜像只处理可见」，并关掉这些分件的眼睛，把它们排除在外。
+
+第 2 步 有分件带遮罩或局部隐藏：ZBrush 的镜像只会翻没遮住、看得见的部分，所以插件会先问你。
+2.1 点“确定”：在副本里先清除这些分件的遮罩、显示全部，再整件镜像；原 Tool 里的遮罩和隐藏不变。
+2.2 点“取消”：什么都不改。
+
+第 3 步 万一某一件镜像后位置不对，插件立即停止，并告诉你处理到第几件；原 Tool 不变，没做完的副本留在工具列表里，可以删掉。
+
+四、其他说明
+
+第 1 步 名称、顺序、文件夹、可见状态、多边形组、UV、贴图、顶点色都会保留。
+
+第 2 步 复制整个 Tool 时，ZBrush 会把当时选中的那个子工具自动改名为“名字_1”，插件会用 ZBrush 自带的 ZFileUtils64.dll 把名字改回去（安装时已复制到插件旁边的 BatchMirrorData 文件夹）。
+
+第 3 步 另存的 ZTL 重新载入时，ZBrush 会把第一个子工具改名为文件名，这是 ZBrush 自身的行为，和插件无关。
+
+第 4 步 卸载：关闭 ZBrush，双击「uninstall.bat」。没有自动找到 ZBrush 时，把 ZBrush 的安装文件夹拖到「uninstall.bat」上。
+
+English (short)
+
+1. Close ZBrush, run install.bat and press 2 for English. Start ZBrush: the plugin compiles itself on the first start. Its buttons sit at the bottom of ZPlugin > SubTool Master (without SubTool Master: its own ZPlugin > Batch Mirror palette).
+2. Leave Batch Mirror Visible Only off to mirror every SubTool (hidden ones included), or turn it on for shown SubTools only. Then click Batch X, Batch Y or Batch Z. The whole Tool is copied first and only the copy is changed.
+3. SubTools with several subdivision levels stop the batch (nothing is changed). For masks or hidden polygons you are asked first.
+4. To remove the plugin, close ZBrush and run uninstall.bat.
