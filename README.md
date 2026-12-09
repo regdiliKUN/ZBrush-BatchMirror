@@ -101,4 +101,4 @@ python generate_plugin.py
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE)
