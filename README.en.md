@@ -6,6 +6,7 @@ Flips the whole set of parts in the current Tool across the world-origin X=0 / Y
 Handy when you have finished one side of a figure or model kit and need the whole kit for the other side. ZBrush's own Mirror flips one SubTool at a time; this plugin flips the whole set.
 
 - Tested on **ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**, both Chinese and English builds
+- v1.0.1 adds a Japanese build: only the UI text differs, the code is the same as the Chinese and English builds
 - The buttons sit at the bottom of ZBrush's own **SubTool Master** panel; without SubTool Master they get their own palette
 - Names, order, folders, visibility, polygroups, UVs, textures and polypaint are kept; faces keep the correct orientation (they do not turn inside out)
 - No Python needed, no manual plugin loading
@@ -17,7 +18,7 @@ Handy when you have finished one side of a figure or model kit and need the whol
 ## Installation
 
 1. Download the zip from [Releases](../../releases) and extract all of it.
-2. Close ZBrush, double-click `install.bat` and press **1 = Chinese** or **2 = English**.
+2. Close ZBrush, double-click `install.bat` and press **1 = Chinese**, **2 = English** or **3 = Japanese**.
    If ZBrush is not found, drag the ZBrush installation folder onto `install.bat`. If it says it cannot write, right-click and choose "Run as administrator".
 3. Open ZBrush and use it at the bottom of the **ZPlugin → SubTool Master** panel. It compiles automatically on first start.
 
@@ -75,8 +76,8 @@ Every version and language ran the same automated cases (all SubTools / visible 
 python generate_plugin.py
 ```
 
-The source is `zscript/bm_body.txt`, UI text lives in `generate_plugin.py`, and output goes to `build/{zh,en}/{2022,2025}/`. The 2022 build is for 2022 and 2024; the 2025 build is for 2025 and 2026. Generation runs static checks (string length, brackets, StrMerge segment counts, etc.).
-`build/{zh,en}/seed.zsc` is not produced by the generator; it is a "seed" compiled by ZBrush 2022. At install time its timestamp is set older than the `.txt`, so ZBrush recompiles the plugin with its own version at start-up. Don't delete it; the seed must be compiled by the oldest supported version (2022).
+The source is `zscript/bm_body.txt`, UI text lives in `generate_plugin.py`, and output goes to `build/{zh,en,ja}/{2022,2025}/`. The 2022 build is for 2022 and 2024; the 2025 build is for 2025 and 2026. Generation runs static checks (string length, brackets, StrMerge segment counts, etc.).
+`build/{zh,en,ja}/seed.zsc` is not produced by the generator; it is a "seed" compiled by ZBrush 2022. At install time its timestamp is set older than the `.txt`, so ZBrush recompiles the plugin with its own version at start-up. Don't delete it; the seed must be compiled by the oldest supported version (2022).
 Add `--test` to also generate a test build with self-check buttons; test mesh generation and checking scripts are in `tests/` (see [tests/README.md](tests/README.md)).
 
 ## License

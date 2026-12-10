@@ -148,7 +148,7 @@
   [VarSet,MXP_B_RUNZ,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_RUNZ]]
   [VarSet,MXP_B_VIS,[StrMerge,"ZPlugin:SubTool Master:",#MXT_HB_VIS]]
 ]
-// BatchMirror 1.0.0 (en) - mirror the SubTools of a full copy of the current Tool
+// BatchMirror 1.0.1 (en) - mirror the SubTools of a full copy of the current Tool
 // across the shared origin plane (X=0, Y=0 or Z=0). The original Tool is never modified.
 // Plugin source is zscript/bm_body.txt; generate_plugin.py builds BatchMirror.txt from it. Edit the source.
 //

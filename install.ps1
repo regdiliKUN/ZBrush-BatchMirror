@@ -1,5 +1,5 @@
 ﻿# ZBrush 批量镜像（BatchMirror）安装 / 卸载脚本，由 install.bat、uninstall.bat 调用。
-# 用法: install.ps1 [zh|en] [-uninstall] [ZBrush 安装目录 ...]
+# 用法: install.ps1 [zh|en|ja] [-uninstall] [ZBrush 安装目录 ...]
 # 2022/2024 用 build\<语言>\2022 版，2025/2026 用 2025 版；同目录放一个比 .txt 旧的 .zsc，ZBrush 启动时自动编译。
 # 2026.1 起插件放用户目录 %APPDATA%\Maxon\<安装文件夹名>_<哈希>\ZStartup\ZPlugs64（按 installpath.txt 对应安装目录），
 # 找不到时放安装目录 ZData\ZPlugs64。另把 ZBrush 自带的 ZFileUtils64.dll 复制到 BatchMirrorData（复制后给子工具改回原名要用）。
@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $lang = 'zh'; $extra = @(); $remove = $false
 foreach ($a in $args) {
-  if ($a -eq 'zh' -or $a -eq 'en') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
+  if ($a -eq 'zh' -or $a -eq 'en' -or $a -eq 'ja') { $lang = $a } elseif ($a -eq '-uninstall') { $remove = $true } elseif ($a) { $extra += $a }
 }
 Write-Host '== ZBrush 批量镜像 / Batch Mirror ==' -ForegroundColor Cyan
 
@@ -111,6 +111,6 @@ if ($done -eq 0 -and $failed -eq 0) {
 }
 if ($done -and -not $remove) {
   Write-Host ''
-  if ($lang -eq 'zh') { Write-Host '重新打开 ZBrush，在「Z插件 -> 子工具大师」面板最下面使用（没有子工具大师时在「Z插件 -> 批量镜像」）。' } else { Write-Host 'Start ZBrush and open ZPlugin > SubTool Master (bottom of the panel; ZPlugin > Batch Mirror if SubTool Master is missing).' }
+  if ($lang -eq 'zh') { Write-Host '重新打开 ZBrush，在「Z插件 -> 子工具大师」面板最下面使用（没有子工具大师时在「Z插件 -> 批量镜像」）。' } elseif ($lang -eq 'ja') { Write-Host 'ZBrush を起動し「Zプラグイン > SubTool Master」パネルの一番下で使います（SubTool Master がない場合は「Zプラグイン > 一括ミラー」）。' } else { Write-Host 'Start ZBrush and open ZPlugin > SubTool Master (bottom of the panel; ZPlugin > Batch Mirror if SubTool Master is missing).' }
 }
 exit $failed

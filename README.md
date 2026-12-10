@@ -6,6 +6,7 @@
 适合手办、模型分件做好一侧后，要整套出另一侧的版本。ZBrush 自带的「镜像」一次只能翻一个子工具，这个插件一次翻整套。
 
 - 实测通过：**ZBrush 2022.0.5 / 2024.0.4 / 2025.0.1 / 2026.1**，中文版和英文版都测过
+- v1.0.1 新增日文版（日本語）：只换界面文字，功能代码与中英文版相同
 - 按钮直接放在 ZBrush 自带的 **子工具大师（SubTool Master）** 面板最下面；没有子工具大师时单独一栏
 - 名称、顺序、文件夹、可见状态、多边形组、UV、贴图、顶点色都保留；面的朝向正确（不会翻成反面）
 - 不需要 Python，不用手动载入插件
@@ -20,7 +21,7 @@
 ## 安装
 
 1. 在 [Releases](../../releases) 里下载 zip，完整解压。
-2. 关闭 ZBrush，双击 `install.bat`，按 **1 = 中文** 或 **2 = English**。
+2. 关闭 ZBrush，双击 `install.bat`，按 **1 = 中文**、**2 = English** 或 **3 = 日本語**。
    没找到 ZBrush 时，把 ZBrush 的安装文件夹拖到 `install.bat` 上。提示写不进去时，右键选「以管理员身份运行」。
 3. 打开 ZBrush，在 **Z插件 → 子工具大师** 面板最下面使用。第一次启动会自动编译。
 
@@ -78,8 +79,8 @@
 python generate_plugin.py
 ```
 
-源文件是 `zscript/bm_body.txt`，界面文字在 `generate_plugin.py` 里，结果写到 `build/{zh,en}/{2022,2025}/`。2022 版给 2022 和 2024 用，2025 版给 2025 和 2026 用。生成时会做静态检查（字符串长度、括号、StrMerge 段数等）。
-`build/{zh,en}/seed.zsc` 不是生成器产生的，是让 ZBrush 2022 编译出来的“种子”：安装时把它的时间设得比 `.txt` 旧，ZBrush 启动时就会用自己的版本重新编译插件。不要删掉它，种子必须由支持的最老版本（2022）编译。
+源文件是 `zscript/bm_body.txt`，界面文字在 `generate_plugin.py` 里，结果写到 `build/{zh,en,ja}/{2022,2025}/`。2022 版给 2022 和 2024 用，2025 版给 2025 和 2026 用。生成时会做静态检查（字符串长度、括号、StrMerge 段数等）。
+`build/{zh,en,ja}/seed.zsc` 不是生成器产生的，是让 ZBrush 2022 编译出来的“种子”：安装时把它的时间设得比 `.txt` 旧，ZBrush 启动时就会用自己的版本重新编译插件。不要删掉它，种子必须由支持的最老版本（2022）编译。
 加 `--test` 会另外生成带自检按钮的测试版，测试网格生成和核对脚本在 `tests/`（用法见 [tests/README.md](tests/README.md)）。
 
 ---
@@ -88,7 +89,7 @@ python generate_plugin.py
 
 **BatchMirror** flips every SubTool of the current Tool across the world-origin X=0, Y=0 or Z=0 plane in one go and puts the result in a copy of the Tool. All parts share the same mirror plane, so they still fit together. The original Tool is not changed. ZBrush's own Mirror flips one SubTool at a time; this flips the whole kit.
 
-- Tested on ZBrush 2022.0.5, 2024.0.4, 2025.0.1 and 2026.1, English and Chinese builds
+- Tested on ZBrush 2022.0.5, 2024.0.4, 2025.0.1 and 2026.1, English and Chinese builds (Japanese build added in v1.0.1)
 - The buttons sit at the bottom of ZBrush's own **SubTool Master** panel (or in their own palette if SubTool Master is missing)
 - Names, order, folders, visibility, polygroups, UVs, textures and polypaint are kept; faces stay facing outward
 - No Python, no manual loading

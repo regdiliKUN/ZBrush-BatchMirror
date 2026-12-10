@@ -1,6 +1,6 @@
 """由 zscript/bm_body.txt 生成 ZBrush 批量镜像插件。
 
-  python generate_plugin.py          -> build/{zh,en}/{2022,2025}/BatchMirror.txt
+  python generate_plugin.py          -> build/{zh,en,ja}/{2022,2025}/BatchMirror.txt
   python generate_plugin.py --test   -> 另外生成 build/test/{zh,en}/{2022,2025}/（多一组自检按钮 Z插件 > BMTest，只在测试时用）
 
 2022 版（[IConfig,2022]）给 2022/2024 用，2025 版（[IConfig,2025]）给 2025/2026 用。
@@ -9,7 +9,7 @@
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 TEXT = {
     "zh": {
@@ -89,6 +89,45 @@ TEXT = {
         "m_help1": "1. By default every SubTool is mirrored, hidden ones included; turn on the Visible Only switch for shown SubTools only. Then click the X, Y or Z button.",
         "m_help2": "2. The whole Tool is copied first and only the copy is changed. All SubTools flip across the same origin plane, so they still fit together; names, folders, visibility, polygroups, UV, textures and vertex colors are kept.",
         "m_help3": "3. SubTools with several subdivision levels cannot be mirrored by ZBrush: the whole batch stops. For masks or hidden polygons you are asked first.",
+    },
+    "ja": {
+        "pal": "一括ミラー",
+        "b_vis": "表示中のみ処理", "h_vis": "オフ（既定）：現在のツールの全サブツール（非表示含む）。オン：目のアイコンがオンで、フォルダも表示中のものだけ。Solo は範囲に影響しません。",
+        "b_runx": "X でミラー", "h_runx": "ツール全体をコピーし、コピーのサブツールを X 軸で反転（X を反転、X=0 平面が鏡面。よく使う）。元のツールは変わりません。",
+        "b_runy": "Y でミラー", "h_runy": "ツール全体をコピーし、コピーのサブツールを Y 軸で反転（Y を反転、Y=0 平面が鏡面）。元のツールは変わりません。",
+        "b_runz": "Z でミラー", "h_runz": "ツール全体をコピーし、コピーのサブツールを Z 軸で反転（Z を反転、Z=0 平面が鏡面）。元のツールは変わりません。",
+        "b_help": "使い方", "h_help": "使い方を表示します。",
+        "hb_vis": "一括ミラー表示中のみ", "hb_runx": "一括ミラーX", "hb_runy": "一括ミラーY", "hb_runz": "一括ミラーZ", "hb_help": "一括ミラー使い方",
+        "s_all": "全サブツール", "s_vis": "表示中のサブツールのみ",
+        "m_done1": "一括ミラー完了：", "m_done2": " 軸で反転（", "m_done3": "=0 平面が鏡面）、範囲：", "m_done4": "。",
+        "m_done5": "ミラー ", "m_done6": " 個、スキップ ",
+        "m_done7": " 個（範囲外）。結果は新しいツールでキャンバスに表示中。元のツールは不変。残すなら自分で保存してください。",
+        "m_flag1": "うち ", "m_flag2": " 個はマスクか部分非表示があり、コピー側でマスク解除・全表示してから丸ごとミラー（元のツールはそのまま）。",
+        "m_ren1": "注意：コピーの ", "m_ren2": " 番目が ZBrush により「", "m_ren3": "」に改名され、ZFileUtils64.dll がなく戻せません。手動で改名して。",
+        "m_solo": "Solo がオン：範囲は目のアイコンとフォルダの表示で決まります。Solo は一時表示なので範囲に影響しません。",
+        "m_sd1": "ミラーせず、何も変更していません：", "m_sd2": " 個に複数のサブディビジョンレベルがあり、ZBrush がミラーを拒否します。例：",
+        "m_sd3": " 番目「", "m_sd4": "」。",
+        "m_sd5": "先に Tool > Geometry の Del Lower / Del Higher で 1 レベルにするか、「表示中のみ」をオンにして目をオフにし除外してください。",
+        "m_cancel": "キャンセルしました。何も変更していません。",
+        "m_copyfail": "ツール全体のコピーに失敗（Copy Tool / Paste Tool で完全なコピーが得られません）。何も変更していません。",
+        "m_fail1": "一括ミラー未完了：", "m_fail2": " 番目「", "m_fail3": "」でエラー。",
+        "m_r4": "名前が開始時の記録と違います（順序が合わない）。停止しました。",
+        "m_r5": "複数のサブディビジョンレベルがあります。停止しました。",
+        "m_r6": "Deformation の Mirror が使えません。停止しました。",
+        "m_r8": "ミラー後の位置が不正（バウンディングボックスが原点平面で反転していない）。停止しました。",
+        "m_fail4": "コピーでは ", "m_fail5": " 個を反転済み、残りは未変更です。",
+        "m_fail6": "元のツールは不変で、元のツールに戻しました。未完成のコピーはツール一覧に残っているので削除できます。",
+        "m_scan1": "", "m_scan2": " 番目「", "m_scan3": "」のマスク・非表示を調べた後に戻せません（アンドゥ履歴が削除された可能性）。停止、ミラーなし。",
+        "m_scan4": "このサブツールのマスクと非表示が元通りか確認し、必要なら Ctrl+Z で戻してください。",
+        "m_nomesh": "現在のツールは編集可能なポリメッシュではありません。キャンバスに描いて編集モード（T）にしてください。",
+        "m_many": "サブツールが 1000 個を超える場合は未対応です。何も変更していません。",
+        "m_none": "選んだ範囲にサブツールがありません（全部非表示？）。何も変更していません。",
+        "m_us1": "ミラーせず、何も変更していません：", "m_us2": " 個は Deformation の Mirror が使えません（ポリメッシュでない？）。例：",
+        "m_us3": " 番目「", "m_us4": "」。",
+        "m_ask1": "", "m_ask2": " 個にマスクか部分非表示があり、ZBrush はマスクされていない表示部分だけ反転します。OK：コピー側でマスク解除・全表示して丸ごとミラー（元は不変）。キャンセル：何もしない。",
+        "m_help1": "1. 既定は全サブツール（非表示含む）。「表示中のみ」をオンにすると表示中のものだけ。X / Y / Z ボタンを押します。",
+        "m_help2": "2. まずツール全体をコピーし、コピーだけ変更します。全パーツ同じ原点平面で反転するので組み位置は不変。名前・フォルダ・表示・ポリグループ・UV・テクスチャ・頂点色を保持。",
+        "m_help3": "3. 複数サブディビジョンのパーツは ZBrush がミラーできず一括で停止（変更なし）。マスクや部分非表示があれば先に確認します。",
     },
 }
 
@@ -202,7 +241,7 @@ def write(name, text):
 
 
 if __name__ == "__main__":
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for ver in ("2022", "2025"):
             write("%s/%s" % (lang, ver), build(lang, ver))
             if "--test" in sys.argv:
