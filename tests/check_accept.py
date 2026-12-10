@@ -138,7 +138,7 @@ def main(D):
     r, t = run_line(log, "C5")
     ok("C5 refused (err 1), nothing done", r is not None and r[0] == 1 and r[1] == 0, str(r))
     ok("C5 no new Tool, original stays active", t is not None and t[1] == t[0] and t[3] == t[2], str(t))
-    ok("C5 message names the part", re.search(r"(第 6 件「Same」|SubTool 6 \(Same\))", log) is not None)
+    ok("C5 message names the part", re.search(r"(第 6 件「Same」|SubTool 6 \(Same\)|6 番目「Same」)", log) is not None)
 
     print("-- C6 mask on OffR, hidden polygons on OffL")
     r, t = run_line(log, "C6a")
@@ -159,7 +159,7 @@ def main(D):
 
     print("-- C7 40 parts")
     r, t = run_line(log, "C7a")
-    ok("C7a refused because of big25 (subdivision levels)", r is not None and r[0] == 1 and r[3] == 40 and re.search(r"(第 26 件「big25」|SubTool 26 \(big25\))", log) is not None, str(r))
+    ok("C7a refused because of big25 (subdivision levels)", r is not None and r[0] == 1 and r[3] == 40 and re.search(r"(第 26 件「big25」|SubTool 26 \(big25\)|26 番目「big25」)", log) is not None, str(r))
     ok("C7a no new Tool", t is not None and t[1] == t[0], str(t))
     r, t = run_line(log, "C7b")
     ok("C7b all 40 done", r is not None and r[0] == 0 and r[1] == 40, str(r))
