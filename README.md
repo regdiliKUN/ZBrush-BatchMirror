@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # 批量镜像 BatchMirror · ZBrush 插件
 
 把当前 Tool 的一整套分件，沿世界原点的 X=0 / Y=0 / Z=0 平面一起翻到另一侧，得到一个镜像的 Tool 副本。所有分件共用同一个镜面，彼此的装配位置不变；原 Tool 不变。
